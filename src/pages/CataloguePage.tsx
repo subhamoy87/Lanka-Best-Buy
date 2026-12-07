@@ -2,6 +2,7 @@ import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ProductCard } from '../components/ProductCard';
 import { fetchProducts } from '../lib/api';
+import { replaceRouteUrl } from '../lib/router';
 import type { Category, Product } from '../types';
 
 interface CataloguePageProps {
@@ -64,7 +65,7 @@ export function CataloguePage({
   const handleCategoryChange = (slug: string) => {
     setSelectedCategory(slug);
     const nextUrl = slug === 'all' ? '/products' : `/products?category=${encodeURIComponent(slug)}`;
-    window.history.replaceState({}, '', nextUrl);
+    replaceRouteUrl(nextUrl);
   };
 
   const resetFilters = () => {

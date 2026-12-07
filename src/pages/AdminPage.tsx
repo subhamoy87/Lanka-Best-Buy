@@ -30,7 +30,9 @@ type AdminTab = 'enquiries' | 'products' | 'categories';
 export function AdminPage({ onNavigate, onCatalogueChanged }: AdminPageProps) {
   // Keep admin token strictly in React memory (never persisted to localStorage)
   const [token, setToken] = useState<string | null>(null);
-  const [authMode, setAuthMode] = useState<'loading' | 'env' | 'claimed' | 'unclaimed'>('loading');
+  const [authMode, setAuthMode] = useState<
+    'loading' | 'env' | 'claimed' | 'unclaimed' | 'static-demo'
+  >('loading');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [authError, setAuthError] = useState<string | null>(null);
@@ -72,6 +74,11 @@ export function AdminPage({ onNavigate, onCatalogueChanged }: AdminPageProps) {
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError(null);
+
+    if (authMode === 'static-demo') {
+      setToken('static-demo-session');
+      return;
+    }
 
     if (authMode === 'unclaimed') {
       if (password.length < 8) {
@@ -130,21 +137,44 @@ export function AdminPage({ onNavigate, onCatalogueChanged }: AdminPageProps) {
               <span>Return to Lanka Best Buy</span>
             </a>
             <div className="w-11 h-11 rounded-lg bg-[#0B1F3A] text-[#D9B45A] flex items-center justify-center mx-auto">
-              {authMode === 'unclaimed' ? <ShieldCheck className="w-5 h-5" /> : <Lock className="w-5 h-5" />}
+              {authMode === 'unclaimed' || authMode === 'static-demo' ? (
+                <ShieldCheck className="w-5 h-5" />
+              ) : (
+                <Lock className="w-5 h-5" />
+              )}
             </div>
             <h1 className="font-editorial text-3xl font-semibold text-[#0B1F3A]">
-              {authMode === 'unclaimed' ? 'First-Run Admin Setup' : 'Admin Portal Sign In'}
+              {authMode === 'static-demo'
+                ? 'Admin Demo Preview'
+                : authMode === 'unclaimed'
+                  ? 'First-Run Admin Setup'
+                  : 'Admin Portal Sign In'}
             </h1>
             <p className="text-sm text-slate-600">
-              {authMode === 'unclaimed'
-                ? 'Set your secure administrator password to claim and lock the Lanka Best Buy dashboard.'
-                : 'Sign in to manage Lanka Best Buy products, categories, and business enquiries.'}
+              {authMode === 'static-demo'
+                ? 'Hosted on GitHub Pages (static preview). Changes and enquiries save in this browser for demo walkthroughs.'
+                : authMode === 'unclaimed'
+                  ? 'Set your secure administrator password to claim and lock the Lanka Best Buy dashboard.'
+                  : 'Sign in to manage Lanka Best Buy products, categories, and business enquiries.'}
             </p>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 shadow-sm">
             {authMode === 'loading' ? (
               <div className="py-8 text-center text-sm text-slate-500">Checking authentication status...</div>
+            ) : authMode === 'static-demo' ? (
+              <div className="space-y-4">
+                <p className="text-xs text-slate-600 leading-relaxed bg-[#F8FAFC] border border-slate-200 rounded-md p-3.5">
+                  GitHub Pages serves static files without a backend server. In this demo preview, you can test adding products, editing categories, and updating enquiry statuses locally in your browser.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setToken('static-demo-session')}
+                  className="w-full py-2.5 px-4 text-sm font-semibold text-white bg-[#0B1F3A] hover:bg-[#14325B] rounded-md transition-colors cursor-pointer"
+                >
+                  Open Demo Admin Dashboard
+                </button>
+              </div>
             ) : (
               <form onSubmit={handleAuthSubmit} className="space-y-4">
                 {authError && (

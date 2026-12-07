@@ -1,5 +1,6 @@
 import { Package } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { resolveAssetUrl } from '../lib/assets';
 
 interface SafeImageProps {
   src?: string | null;
@@ -22,7 +23,7 @@ export function SafeImage({
     setFailed(false);
   }, [src]);
 
-  const cleanSrc = src?.trim() || '';
+  const cleanSrc = resolveAssetUrl(src);
 
   if (!cleanSrc || failed) {
     return (

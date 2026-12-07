@@ -1,6 +1,7 @@
 import { CheckCircle2, AlertCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ApiError, submitEnquiry } from '../lib/api';
+import { IS_STATIC_MODE } from '../lib/assets';
 import type { EnquiryPrefill } from '../types';
 
 interface EnquiryFormProps {
@@ -125,10 +126,12 @@ export function EnquiryForm({ prefill, onSuccess, compact = false }: EnquiryForm
         </div>
         <div className="space-y-1.5">
           <h3 className="font-editorial text-2xl font-semibold text-[#0B1F3A]">
-            Enquiry Recorded Successfully
+            {IS_STATIC_MODE ? 'Demo Enquiry Saved Locally' : 'Enquiry Recorded Successfully'}
           </h3>
           <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-            Thank you for contacting Lanka Best Buy. Your business enquiry has been securely saved for our trade team to review.
+            {IS_STATIC_MODE
+              ? 'This static GitHub Pages preview saved your enquiry in this browser so you can review and manage it immediately inside the Demo Admin Portal.'
+              : 'Thank you for contacting Lanka Best Buy. Your business enquiry has been securely saved for our trade team to review.'}
           </p>
         </div>
         <div className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-md text-xs text-slate-600">
