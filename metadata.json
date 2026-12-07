@@ -1,0 +1,6 @@
+{
+  "name": "Lanka Best Buy",
+  "description": "Premium multi-category B2B product catalogue and business enquiry platform for Sri Lankan exports including Ceylon tea, spices, apparel, and sustainable packaging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
